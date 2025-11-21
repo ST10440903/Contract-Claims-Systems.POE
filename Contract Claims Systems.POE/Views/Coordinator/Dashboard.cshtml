@@ -1,0 +1,88 @@
+﻿@{
+    ViewData["Title"] = "Coordinator Dashboard - Automated Approval System";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-warning text-dark">
+                    <h3 class="text-center">📊 Coordinator Dashboard - Automated Approval System</h3>
+                </div>
+                <div class="card-body">
+
+                    <!-- Statistics Cards -->
+                    <div class="row mb-4">
+                        <div class="col-md-3 mb-3">
+                            <div class="card text-white bg-primary">
+                                <div class="card-body text-center">
+                                    <h4>@ViewBag.TotalClaims</h4>
+                                    <p>Total Claims</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="card text-white bg-warning">
+                                <div class="card-body text-center">
+                                    <h4>@ViewBag.PendingClaims</h4>
+                                    <p>Pending Review</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="card text-white bg-success">
+                                <div class="card-body text-center">
+                                    <h4>@ViewBag.ApprovedClaims</h4>
+                                    <p>Approved</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="card text-white bg-danger">
+                                <div class="card-body text-center">
+                                    <h4>@ViewBag.RejectedClaims</h4>
+                                    <p>Rejected</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">✅ Review Pending Claims</h5>
+                                    <p class="card-text">Automated verification and approval workflow</p>
+                                    <a href="/Coordinator/PendingClaims" class="btn btn-primary">Review Claims</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">📋 Generate Reports</h5>
+                                    <p class="card-text">Automated reporting and analytics</p>
+                                    <a href="/Coordinator/Reports" class="btn btn-info">View Reports</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TWO BUTTONS AT THE BOTTOM -->
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <a href="/Home/Dashboard" class="btn btn-secondary btn-lg w-100">← Back to Main Dashboard</a>
+                        </div>
+                        <div class="col-md-6">
+                            <a href="/Coordinator/PendingClaims" class="btn btn-success btn-lg w-100">✅ Approve Claims</a>
+                        </div>
+                    </div>
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

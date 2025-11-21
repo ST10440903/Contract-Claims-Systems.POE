@@ -1,0 +1,81 @@
+﻿@{
+    ViewData["Title"] = "Upload Documents";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h3 class="text-center">Upload Supporting Documents</h3>
+                </div>
+                <div class="card-body">
+
+                    <!-- Success Message -->
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success">
+                            <h5>@TempData["Success"]</h5>
+                        </div>
+                    }
+
+                    <!-- Error Message -->
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger">@ViewBag.Error</div>
+                    }
+
+                    <form method="post" action="/Document/Upload">
+                        <!-- Claim Selection -->
+                        <div class="form-group mb-3">
+                            <label class="form-label"><strong>Select Claim:</strong></label>
+                            <select name="claimId" class="form-control" required>
+                                <option value="">-- Choose a Claim --</option>
+                                @if (ViewBag.Claims != null && ViewBag.Claims.Count > 0)
+                                {
+                                    foreach (var claim in ViewBag.Claims)
+                                    {
+                                        <option value="@claim.ClaimId">
+                                            @claim.ClaimId - @claim.Month - R @claim.CalculatedAmount.ToString("N2")
+                                        </option>
+                                    }
+                                }
+                                else
+                                {
+                                    <option value="">No claims available - submit a claim first</option>
+                                }
+                            </select>
+                        </div>
+
+                        <!-- File Name -->
+                        <div class="form-group mb-3">
+                            <label class="form-label"><strong>File Name:</strong></label>
+                            <input type="text" name="fileName" class="form-control"
+                                   placeholder="invoice.pdf, receipt.jpg, timesheet.docx"
+                                   value="supporting_document.pdf" required />
+                            <small class="form-text text-muted">Example: monthly_invoice.pdf</small>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">📎 Upload Document</button>
+                            <a href="/Document/Index" class="btn btn-info">View Uploaded Documents</a>
+                            <a href="/Home/Dashboard" class="btn btn-secondary">Back to Dashboard</a>
+                        </div>
+                    </form>
+
+                    <!-- Quick Instructions -->
+                    <div class="mt-4 p-3 bg-light rounded">
+                        <h5>How to test:</h5>
+                        <ol>
+                            <li>Submit a claim first (to have claims in the system)</li>
+                            <li>Come back to this page</li>
+                            <li>Select your claim from the dropdown</li>
+                            <li>File name is pre-filled (you can change it)</li>
+                            <li>Click "Upload Document"</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

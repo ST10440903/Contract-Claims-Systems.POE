@@ -1,0 +1,111 @@
+﻿@{
+    ViewData["Title"] = "Submit Claim - Auto Calculation";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="text-center">Submit New Claim - Auto Calculation</h3>
+                    <p class="text-center mb-0">Total Claims: @ViewBag.TotalClaims</p>
+                </div>
+                <div class="card-body">
+
+                    <!-- Success Message -->
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success">
+                            <h5>@TempData["Success"]</h5>
+                            <p>Your claim has been saved to the system!</p>
+                        </div>
+                    }
+
+                    <!-- Auto-Calculation Form -->
+                    <form method="post" action="/Claim/Submit">
+                        <!-- Month Selection -->
+                        <div class="form-group mb-3">
+                            <label class="form-label">Month:</label>
+                            <select name="month" class="form-control" required>
+                                <option value="">Select Month</option>
+                                <option value="January">January</option>
+                                <option value="February">February</option>
+                                <option value="March">March</option>
+                                <option value="April">April</option>
+                                <option value="May">May</option>
+                                <option value="June">June</option>
+                                <option value="July">July</option>
+                                <option value="August">August</option>
+                                <option value="September">September</option>
+                                <option value="October">October</option>
+                                <option value="November">November</option>
+                                <option value="December">December</option>
+                            </select>
+                        </div>
+
+                        <!-- Hours Worked -->
+                        <div class="form-group mb-3">
+                            <label class="form-label">Hours Worked:</label>
+                            <input type="number" name="hoursWorked" step="0.5" class="form-control"
+                                   placeholder="Enter hours worked" required
+                                   min="1" max="744" />
+                            <small class="form-text text-muted">Enter total hours worked this month (1-744)</small>
+                        </div>
+
+                        <!-- Hourly Rate -->
+                        <div class="form-group mb-3">
+                            <label class="form-label">Hourly Rate (R):</label>
+                            <input type="number" name="hourlyRate" step="0.01" class="form-control"
+                                   placeholder="Enter hourly rate" required
+                                   min="50" max="1000" />
+                            <small class="form-text text-muted">Standard rate: R50 - R1000 per hour</small>
+                        </div>
+
+                        <!-- Auto-Calculation Preview -->
+                        <div class="alert alert-info" id="calculationPreview">
+                            <strong>Auto-Calculation Preview:</strong>
+                            <div id="calculationResult">Enter hours and rate to see calculated amount</div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="form-group mb-3">
+                            <label class="form-label">Description:</label>
+                            <textarea name="description" class="form-control" rows="3"
+                                      placeholder="Enter claim description (optional)"></textarea>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success">Submit Claim</button>
+                            <a href="/Claim/ViewAll" class="btn btn-info">View All Claims</a>
+                            <a href="/Home/Dashboard" class="btn btn-secondary">Back to Dashboard</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- AUTO-CALCULATION JAVASCRIPT -->
+@section Scripts {
+    <script>
+        // Real-time auto-calculation
+        function calculateAmount() {
+            const hours = parseFloat(document.querySelector('input[name="hoursWorked"]').value) || 0;
+            const rate = parseFloat(document.querySelector('input[name="hourlyRate"]').value) || 0;
+            const amount = hours * rate;
+
+            if (hours > 0 && rate > 0) {
+                document.getElementById('calculationResult').innerHTML =
+                    `${hours} hours × R ${rate.toFixed(2)}/hour = <strong>R ${amount.toFixed(2)}</strong>`;
+            } else {
+                document.getElementById('calculationResult').innerHTML =
+                    'Enter hours and rate to see calculated amount';
+            }
+        }
+
+        // Attach event listeners
+        document.querySelector('input[name="hoursWorked"]').addEventListener('input', calculateAmount);
+        document.querySelector('input[name="hourlyRate"]').addEventListener('input', calculateAmount);
+    </script>
+}
